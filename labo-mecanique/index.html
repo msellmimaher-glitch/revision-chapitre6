@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Labo Mécanique ST/STE - Maher Msellmi</title>
+    
+    <!-- Tailwind CSS pour un design moderne et responsive -->
+    
+    
+    <style>
+        body { 
+            margin: 0; 
+            background-color: #020617; 
+            color: #f8fafc; 
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #475569; }
+        
+        /* Styles pour customiser les sliders de portée */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: #1e293b;
+            height: 6px;
+            border-radius: 9999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #38bdf8;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.left-4{left:1rem}.right-4{right:1rem}.top-4{top:1rem}.z-10{z-index:10}.z-20{z-index:20}.col-span-2{grid-column:span 2 / span 2}.m-0{margin:0px}.mx-auto{margin-left:auto;margin-right:auto}.mx-1{margin-left:0.25rem;margin-right:0.25rem}.my-1{margin-top:0.25rem;margin-bottom:0.25rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mt-4{margin-top:1rem}.mr-1{margin-right:0.25rem}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-14{height:3.5rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-full{height:100%}.h-screen{height:100vh}.min-h-0{min-height:0px}.w-14{width:3.5rem}.w-16{width:4rem}.w-2{width:0.5rem}.w-full{width:100%}.min-w-0{min-width:0px}.min-w-\[2\.2rem\]{min-width:2.2rem}.max-w-2xl{max-width:42rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-l-2{border-left-width:2px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-t-4{border-top-width:4px}.border-cyan-500\/10{border-color:rgb(6 182 212 / 0.1)}.border-cyan-500\/25{border-color:rgb(6 182 212 / 0.25)}.border-cyan-500\/30{border-color:rgb(6 182 212 / 0.3)}.border-indigo-500\/20{border-color:rgb(99 102 241 / 0.2)}.border-indigo-500\/30{border-color:rgb(99 102 241 / 0.3)}.border-red-500\/10{border-color:rgb(239 68 68 / 0.1)}.border-red-500\/20{border-color:rgb(239 68 68 / 0.2)}.border-red-500\/30{border-color:rgb(239 68 68 / 0.3)}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-700\/50{border-color:rgb(51 65 85 / 0.5)}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-slate-800\/50{border-color:rgb(30 41 59 / 0.5)}.border-slate-800\/60{border-color:rgb(30 41 59 / 0.6)}.border-slate-800\/80{border-color:rgb(30 41 59 / 0.8)}.border-cyan-500\/20{border-color:rgb(6 182 212 / 0.2)}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238 / var(--tw-bg-opacity, 1))}.bg-cyan-500{--tw-bg-opacity:1;background-color:rgb(6 182 212 / var(--tw-bg-opacity, 1))}.bg-cyan-500\/10{background-color:rgb(6 182 212 / 0.1)}.bg-cyan-500\/20{background-color:rgb(6 182 212 / 0.2)}.bg-indigo-500\/10{background-color:rgb(99 102 241 / 0.1)}.bg-indigo-500\/30{background-color:rgb(99 102 241 / 0.3)}.bg-indigo-900\/40{background-color:rgb(49 46 129 / 0.4)}.bg-red-500{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.bg-red-500\/10{background-color:rgb(239 68 68 / 0.1)}.bg-red-500\/5{background-color:rgb(239 68 68 / 0.05)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-800\/30{background-color:rgb(30 41 59 / 0.3)}.bg-slate-800\/50{background-color:rgb(30 41 59 / 0.5)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\/50{background-color:rgb(2 6 23 / 0.5)}.bg-slate-950\/60{background-color:rgb(2 6 23 / 0.6)}.bg-slate-950\/80{background-color:rgb(2 6 23 / 0.8)}.bg-emerald-500\/10{background-color:rgb(16 185 129 / 0.1)}.p-0\.5{padding:0.125rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pl-3{padding-left:0.75rem}.pt-0{padding-top:0px}.pt-3{padding-top:0.75rem}.text-center{text-align:center}.align-middle{vertical-align:middle}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-black{font-weight:900}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-none{line-height:1}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-cyan-100{--tw-text-opacity:1;color:rgb(207 250 254 / var(--tw-text-opacity, 1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249 / var(--tw-text-opacity, 1))}.text-cyan-400{--tw-text-opacity:1;color:rgb(34 211 238 / var(--tw-text-opacity, 1))}.text-cyan-500{--tw-text-opacity:1;color:rgb(6 182 212 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-indigo-100{--tw-text-opacity:1;color:rgb(224 231 255 / var(--tw-text-opacity, 1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.opacity-60{opacity:0.6}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_0_8px_rgba\(34\2c 211\2c 238\2c 0\.8\)\]{--tw-shadow:0 0 8px rgba(34,211,238,0.8);--tw-shadow-colored:0 0 8px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-red-900\/20{--tw-shadow-color:rgb(127 29 29 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.before\:text-amber-500::before{content:var(--tw-content);--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.before\:text-emerald-500::before{content:var(--tw-content);--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.before\:text-red-500\/50::before{content:var(--tw-content);color:rgb(239 68 68 / 0.5)}.before\:content-\[\'\D7\'\]::before{--tw-content:'×';content:var(--tw-content)}.before\:content-\[\'\2022\'\]::before{--tw-content:'•';content:var(--tw-content)}.hover\:bg-cyan-500\/30:hover{background-color:rgb(6 182 212 / 0.3)}.hover\:bg-indigo-500\/20:hover{background-color:rgb(99 102 241 / 0.2)}.hover\:bg-red-600:hover{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800\/50:hover{background-color:rgb(30 41 59 / 0.5)}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}@media (min-width: 768px){.md\:flex-row{flex-direction:row}.md\:items-start{align-items:flex-start}}@media (min-width: 1024px){.lg\:w-\[280px\]{width:280px}.lg\:w-\[360px\]{width:360px}.lg\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}}@media (min-width: 1280px){.xl\:flex-row{flex-direction:row}}</style></head>
+<body class="flex flex-col lg:flex-row h-screen w-full bg-slate-950 text-slate-200 overflow-hidden">
+
+    
+    <!-- BARRE LATÉRALE DE SÉLECTION (GAUCHE) -->
+    <aside class="w-full lg:w-[280px] bg-slate-900 border-r border-slate-800 flex flex-col shrink-0 z-20">
+        <div class="flex flex-col items-center gap-3 p-6 border-b border-slate-800/80 bg-slate-900/50 text-center">
+            <div class="w-full mt-2">
+                <h1 class="m-0 text-slate-100 font-bold text-xl tracking-tight">Labo Mécanique</h1>
+                <p class="m-0 text-cyan-500 text-[10px] uppercase font-bold tracking-widest mt-1">Moteur Physique ST/STE</p>
+                <div class="mt-4 py-3 border-t border-slate-800/80 bg-slate-800/30 rounded-lg shadow-inner">
+                    <p class="text-xs text-slate-400 font-medium">Présenté par</p>
+                    <p class="text-sm font-bold text-amber-400 mt-0.5">Maher Msellmi</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Menu de navigation généré par JS -->
+        <div id="system-menu" class="flex-1 overflow-y-auto p-4 space-y-6 custom-scrollbar">
+              <div class="mb-6">
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3 px-2">Transmission</h3>
+                <div class="space-y-1">
+                <button class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all bg-cyan-500/10 text-cyan-400 border border-cyan-500/20" onclick="selectSystem('transmission', 'gears')">
+                  <span>Engrenages (roues dentées)</span>
+                  <div class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]"></div>
+                </button>
+              
+                <button class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/50 border border-transparent" onclick="selectSystem('transmission', 'friction')">
+                  <span>Roues de friction</span>
+                  
+                </button>
+              
+                <button class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/50 border border-transparent" onclick="selectSystem('transmission', 'belt')">
+                  <span>Courroie et poulies</span>
+                  
+                </button>
+              
+                <button class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/50 border border-transparent" onclick="selectSystem('transmission', 'chain')">
+                  <span>Chaîne et roues dentées</span>
+                  
+                </button>
+              
+                <button class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/50 border border-transparent" onclick="selectSystem('transmission', 'worm')">
+                  <span>Vis sans fin et roue</span>
+                  
+                </button>
+              </div>
+              </div>
+            
+              <div class="mb-6">
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3 px-2">Transformation</h3>
+                <div class="space-y-1">
+                <button class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/50 border border-transparent" onclick="selectSystem('transformation', 'rack')">
+                  <span>Pignon et crémaillère</span>
+                  
+                </button>
+              
+                <button class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/50 border border-transparent" onclick="selectSystem('transformation', 'cam')">
+                  <span>Came et tige poussoir</span>
+                  
+                </button>
+              
+                <button class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/50 border border-transparent" onclick="selectSystem('transformation', 'crank')">
+                  <span>Bielle et manivelle</span>
+                  
+                </button>
+              
+                <button class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all text-slate-400 hover:bg-slate-800/50 border border-transparent" onclick="selectSystem('transformation', 'screwnut')">
+                  <span>Vis et écrou</span>
+                  
+                </button>
+              </div>
+              </div>
+            </div>
+    </aside>
+
+    <!-- ZONE CENTRALE (SIMULATEUR DE PHYSIQUE) -->
+    <main class="flex-1 flex flex-col relative min-w-0 bg-slate-950/50">
+        <header class="p-6 pb-4 flex flex-col md:flex-row md:items-start justify-between gap-4">
+            <div>
+                <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 flex items-center gap-1">
+                    Univers technologique <span class="text-slate-600">&gt;</span> Fonctions mécaniques
+                </div>
+                <h2 id="mechanism-title" class="text-2xl font-bold text-slate-100 mb-2">Engrenages (roues dentées)</h2>
+                <p id="mechanism-summary" class="text-slate-400 text-sm max-w-2xl leading-relaxed">Deux roues dentées s’engrènent pour transmettre une rotation avec précision.</p>
+            </div>
+            <div class="flex gap-2 shrink-0">
+                <span id="badge-family" class="px-3 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-medium text-slate-300">Transmission</span>
+                <span id="badge-reversibility" class="px-3 py-1 rounded-full border text-xs font-medium bg-emerald-500/10 border-emerald-500/30 text-emerald-400">Réversible</span>
+            </div>
+        </header>
+
+        <section class="flex-1 p-6 pt-0 flex flex-col min-h-0">
+            <div class="flex-1 bg-slate-900 border border-slate-800 rounded-2xl relative overflow-hidden flex flex-col shadow-inner">
+                
+                <!-- Légendes et indices dynamiques -->
+                <div class="absolute top-4 left-4 right-4 flex justify-between text-xs font-bold text-slate-500 z-10 pointer-events-none select-none">
+                    <span id="io-indicator" class="bg-slate-950/60 px-3 py-1.5 rounded-lg border border-slate-800/50 backdrop-blur-sm shadow-md">ENTRÉE : ROTATION → SORTIE : ROTATION</span>
+                    <span class="bg-slate-950/60 px-3 py-1.5 rounded-lg border border-slate-800/50 backdrop-blur-sm shadow-md flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-amber-500"></div> L'INDEX REPRÉSENTE L'ORGANE MENANT
+                    </span>
+                </div>
+
+                <!-- Canvas / SVG principal de rendu cinématique -->
+                <div class="flex-1 relative flex items-center justify-center">
+                    <svg id="svg-viewport" class="w-full h-full" viewBox="-360 -210 720 420" preserveAspectRatio="xMidYMid meet">
+                        <!-- Définitions pour les textures et dégradés métalliques réutilisables -->
+                        <defs>
+                            <radialgradient id="metalGrad" cx="30%" cy="25%" r="75%">
+                                <stop offset="0%" stop-color="#f1f5f9"></stop>
+                                <stop offset="40%" stop-color="#94a3b8"></stop>
+                                <stop offset="100%" stop-color="#334155"></stop>
+                            </radialgradient>
+                            <lineargradient id="cylinder" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#334155"></stop>
+                                <stop offset="20%" stop-color="#f8fafc"></stop>
+                                <stop offset="75%" stop-color="#64748b"></stop>
+                                <stop offset="100%" stop-color="#0f172a"></stop>
+                            </lineargradient>
+                            <clippath id="visClip"><rect x="-150" y="-25" width="300" height="50" rx="8"></rect></clippath>
+                            <clippath id="screwClipLong"><rect x="-230" y="-15" width="460" height="30"></rect></clippath>
+                            <clippath id="nutClip"><rect x="-35" y="-35" width="70" height="70" rx="8"></rect></clippath>
+                        </defs>
+
+                        <!-- Grille de fond technologique -->
+                        <g stroke="#334155" stroke-width="1" opacity="0.15">
+                            <line x1="-350" y1="-210" x2="-350" y2="210"></line><line x1="-300" y1="-210" x2="-300" y2="210"></line>
+                            <line x1="-250" y1="-210" x2="-250" y2="210"></line><line x1="-200" y1="-210" x2="-200" y2="210"></line>
+                            <line x1="-150" y1="-210" x2="-150" y2="210"></line><line x1="-100" y1="-210" x2="-100" y2="210"></line>
+                            <line x1="-50" y1="-210" x2="-50" y2="210"></line><line x1="0" y1="-210" x2="0" y2="210"></line>
+                            <line x1="50" y1="-210" x2="50" y2="210"></line><line x1="100" y1="-210" x2="100" y2="210"></line>
+                            <line x1="150" y1="-210" x2="150" y2="210"></line><line x1="200" y1="-210" x2="200" y2="210"></line>
+                            <line x1="250" y1="-210" x2="250" y2="210"></line><line x1="300" y1="-210" x2="300" y2="210"></line>
+                            <line x1="350" y1="-210" x2="350" y2="210"></line>
+                            
+                            <line x1="-360" y1="-200" x2="360" y2="-200"></line><line x1="-360" y1="-150" x2="360" y2="-150"></line>
+                            <line x1="-360" y1="-100" x2="360" y2="-100"></line><line x1="-360" y1="-50" x2="360" y2="-50"></line>
+                            <line x1="-360" y1="0" x2="360" y2="0"></line><line x1="-360" y1="50" x2="360" y2="50"></line>
+                            <line x1="-360" y1="100" x2="360" y2="100"></line><line x1="-360" y1="150" x2="360" y2="150"></line>
+                            <line x1="-360" y1="200" x2="360" y2="200"></line>
+                        </g>
+
+                        <!-- Ombre au sol générale -->
+                        <ellipse cx="0" cy="185" rx="280" ry="15" fill="#000000" opacity="0.3" filter="blur(8px)"></ellipse>
+
+                        <!-- Zone de rendu de la cinématique active -->
+                        <g id="kinematic-group">
+              <g transform="translate(-60.5, 0)">
+            <g id="g1-gear-rotate-group" transform="rotate(5720.126399999829)">
+              <path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(0)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(15)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(30)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(45)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(60)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(75)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(90)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(105)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(120)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(135)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(150)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(165)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(180)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(195)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(210)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(225)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(240)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(255)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(270)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(285)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(300)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(315)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(330)"></path><path d="M -4 -43 L -2 -53 L 2 -53 L 4 -43 Z" fill="#fbbf24" stroke="#020617" stroke-width="1" transform="rotate(345)"></path>
+              <circle cx="0" cy="0" r="45" fill="url(#metalGrad)" stroke="#fbbf24" stroke-width="4"></circle>
+              <circle cx="0" cy="0" r="18" fill="#0f172a" opacity="0.6"></circle>
+              <circle cx="11.25" cy="0" r="4.5" fill="#020617"></circle>
+              <circle cx="0" cy="11.25" r="4.5" fill="#020617"></circle>
+              <circle cx="-11.25" cy="0" r="4.5" fill="#020617"></circle>
+              <circle cx="0" cy="-11.25" r="4.5" fill="#020617"></circle>
+              <circle cx="0" cy="0" r="8" fill="#020617" stroke="#fbbf24" stroke-width="3"></circle>
+            </g>
+          </g>
+              <g transform="translate(60.5, 0)">
+            <g id="g2-gear-rotate-group" transform="rotate(-3885.4873945944837)">
+              <path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(0)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(9.72972972972973)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(19.45945945945946)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(29.18918918918919)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(38.91891891891892)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(48.648648648648646)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(58.37837837837838)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(68.10810810810811)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(77.83783783783784)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(87.56756756756756)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(97.29729729729729)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(107.02702702702703)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(116.75675675675676)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(126.48648648648648)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(136.21621621621622)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(145.94594594594594)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(155.67567567567568)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(165.40540540540542)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(175.13513513513513)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(184.86486486486487)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(194.59459459459458)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(204.32432432432432)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(214.05405405405406)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(223.78378378378378)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(233.51351351351352)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(243.24324324324326)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(252.97297297297297)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(262.7027027027027)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(272.43243243243245)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(282.1621621621622)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(291.8918918918919)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(301.6216216216216)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(311.35135135135135)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(321.0810810810811)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(330.81081081081084)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(340.5405405405405)"></path><path d="M -4 -68 L -2 -78 L 2 -78 L 4 -68 Z" fill="#e879f9" stroke="#020617" stroke-width="1" transform="rotate(350.27027027027026)"></path>
+              <circle cx="0" cy="0" r="70" fill="url(#metalGrad)" stroke="#e879f9" stroke-width="4"></circle>
+              <circle cx="0" cy="0" r="28" fill="#0f172a" opacity="0.6"></circle>
+              <circle cx="17.5" cy="0" r="7" fill="#020617"></circle>
+              <circle cx="0" cy="17.5" r="7" fill="#020617"></circle>
+              <circle cx="-17.5" cy="0" r="7" fill="#020617"></circle>
+              <circle cx="0" cy="-17.5" r="7" fill="#020617"></circle>
+              <circle cx="0" cy="0" r="8" fill="#020617" stroke="#e879f9" stroke-width="3"></circle>
+            </g>
+          </g>
+              
+            <g transform="translate(-60.5,-170)">
+              <rect x="-65" y="-16" width="130" height="64" rx="8" fill="#020617" stroke="#fbbf24" stroke-width="2" opacity="0.9"></rect>
+              <text x="0" y="4" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="bold" letter-spacing="0.5">Roue 1</text>
+              
+            <text x="0" y="24" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="500">Dents : 24</text>
+          
+            <text x="0" y="38" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="500">Vit. : 30.0 tr/min</text>
+          
+            </g>
+          
+              
+            <g transform="translate(60.5,-170)">
+              <rect x="-65" y="-16" width="130" height="64" rx="8" fill="#020617" stroke="#e879f9" stroke-width="2" opacity="0.9"></rect>
+              <text x="0" y="4" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="bold" letter-spacing="0.5">Roue 2</text>
+              
+            <text x="0" y="24" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="500">Dents : 37</text>
+          
+            <text x="0" y="38" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="500">Vit. : 19.5 tr/min</text>
+          
+            </g>
+          
+              
+            <g transform="translate(-60.5, 0) rotate(5720.126399999829)">
+              
+                <line x1="0" y1="0" x2="36" y2="0" stroke="#475569" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 4"></line>
+                <circle cx="0" cy="0" r="6" fill="#0f172a"></circle>
+              
+              <g transform="translate(36, 0)">
+                <circle cx="0" cy="0" r="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"></circle>
+                <g transform="rotate(-5720.126399999829) scale(-1, 1)">
+            <g class="motor-glove">
+              <path d="M 40 -6 C 60 -10, 90 -12, 140 -12 L 140 28 C 90 28, 60 24, 40 22 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="2" stroke-linejoin="round"></path>
+              <rect x="36" y="-10" width="10" height="34" rx="3" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2"></rect>
+              <path d="M 30 -8 L 40 -6 L 38 22 L 28 20 Z" fill="#ea580c" stroke="#7c2d12" stroke-width="2" stroke-linejoin="round"></path>
+              <rect x="18" y="-4" width="18" height="32" rx="4" fill="#f97316" stroke="#7c2d12" stroke-width="2"></rect>
+              <path d="M 18 4 L 10 4 C 6 4, 6 12, 10 12 L 18 12" fill="#ea580c" stroke="#7c2d12" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M 18 12 L 12 12 C 8 12, 8 20, 12 20 L 18 20" fill="#ea580c" stroke="#7c2d12" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M 18 20 L 14 20 C 10 20, 10 28, 14 28 L 18 28" fill="#ea580c" stroke="#7c2d12" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M 18 -4 L 4 -4 C 0 -4, 0 4, 4 4 L 18 4" fill="#f97316" stroke="#7c2d12" stroke-width="2" stroke-linejoin="round"></path>
+              <path d="M 4 -3 C 1 -3, 1 3, 4 3" fill="#fed7aa" opacity="0.4"></path>
+              <path d="M 26 -4 C 14 -4, 10 8, 14 14 C 18 16, 24 10, 26 4 Z" fill="#ea580c" stroke="#7c2d12" stroke-width="2" stroke-linejoin="round"></path>
+            </g>
+          </g>
+              </g>
+            </g>
+          
+              
+            </g>
+                    </svg>
+
+                    <!-- Écran d'avertissement d'irréversibilité -->
+                    <div id="block-screen" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center z-20 transition-all duration-300">
+                        <div class="bg-slate-900 border border-red-500/30 p-8 rounded-2xl max-w-md text-center shadow-2xl shadow-red-900/20">
+                            <div class="w-16 h-16 bg-red-500/10 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4 border border-red-500/20">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            </div>
+                            <h3 class="text-xl font-bold text-slate-100 mb-2">Mouvement bloqué</h3>
+                            <p class="text-slate-400 text-sm mb-6">
+                                Ce mécanisme est <strong>NON réversible</strong>. L'organe mené ne peut pas entraîner l'organe moteur.
+                            </p>
+                            <button id="btn-force-driver" class="bg-red-500 hover:bg-red-600 text-white px-6 py-2.5 rounded-xl font-semibold transition-colors w-full">
+                                Rétablir la Pièce 1 comme moteur
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <!-- COMMANDES DU MECHANISME -->
+            <div class="mt-4 bg-slate-900 border border-slate-800 rounded-2xl p-4 flex flex-col xl:flex-row gap-4 items-center">
+                <!-- Bouton Play/Pause -->
+                <button id="btn-play-pause" class="shrink-0 w-14 h-14 rounded-2xl flex items-center justify-center bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/30 transition-all"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg></button>
+
+                <!-- Zone d'ajustement dynamique (Paramètres physiques) -->
+                <div class="flex-1 w-full grid grid-cols-2 lg:grid-cols-5 gap-4">
+                    <!-- Sliders de Vitesse -->
+                    <div class="bg-slate-950 rounded-xl p-3 border border-slate-800/60">
+                        <div class="flex justify-between text-xs text-slate-400 mb-2">
+                            <span>Vitesse</span>
+                            <span id="speed-label" class="font-bold text-slate-200">Niv. 2</span>
+                        </div>
+                        <input id="slider-speed" type="range" min="1" max="3" value="2" class="w-full">
+                    </div>
+
+                    <!-- Contrôle de direction de rotation -->
+                    <div class="bg-slate-950 rounded-xl p-3 border border-slate-800/60">
+                        <div class="text-xs text-slate-400 mb-2">Sens de rotation</div>
+                        <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
+                            <button id="btn-dir-clockwise" class="flex-1 text-xs py-1.5 rounded-md font-semibold bg-cyan-500 text-slate-950 transition-colors">↻ Hor.</button>
+                            <button id="btn-dir-counter" class="flex-1 text-xs py-1.5 rounded-md font-semibold text-slate-400 hover:text-slate-200 transition-colors">↺ Anti.</button>
+                        </div>
+                    </div>
+
+                    <!-- Sélecteur d'Organe Moteur (Pièce 1 ou Pièce 2) -->
+                    <div id="driver-selector-container" class="bg-slate-950 rounded-xl p-3 border border-slate-800/60">
+                        <div id="driver-title" class="text-xs text-slate-400 mb-2">Organe moteur</div>
+                        <div class="flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
+                            <button id="btn-driver-1" class="flex-1 text-xs py-1.5 rounded-md font-semibold bg-amber-500 text-slate-950 transition-colors">Pièce 1</button>
+                            <button id="btn-driver-2" class="flex-1 text-xs py-1.5 rounded-md font-semibold text-slate-400 hover:text-slate-200 transition-colors">Pièce 2</button>
+                        </div>
+                    </div>
+
+                    <!-- Taille / Dimension Pièce 1 -->
+                    <div id="size-1-container" class="bg-slate-950 rounded-xl p-3 border border-slate-800/60">
+                        <div class="flex justify-between text-xs text-slate-400 mb-2">
+                            <span id="size-1-title">Taille Pièce 1</span>
+                            <span id="size-1-value" class="font-bold text-slate-200">45</span>
+                        </div>
+                        <input id="slider-size-1" type="range" min="30" max="85" value="45" class="w-full">
+                    </div>
+
+                    <!-- Taille / Dimension Pièce 2 -->
+                    <div id="size-2-container" class="bg-slate-950 rounded-xl p-3 border border-slate-800/60">
+                        <div class="flex justify-between text-xs text-slate-400 mb-2">
+                            <span id="size-2-title">Taille Pièce 2</span>
+                            <span id="size-2-value" class="font-bold text-slate-200">70</span>
+                        </div>
+                        <input id="slider-size-2" type="range" min="30" max="85" value="70" class="w-full">
+                    </div>
+
+                    <!-- Message d'alerte pour les options fixes -->
+                    <div id="fixed-options-banner" class="bg-slate-950 rounded-xl p-3 border border-slate-800/60 hidden items-center justify-center opacity-60">
+                        <div class="text-xs text-slate-400 flex items-center gap-2">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                            Profil mécanique fixe pour ce modèle
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+    <!-- ENCART D'INFORMATIONS SCIENTIFIQUES (DROITE) -->
+    <aside class="w-full lg:w-[360px] bg-slate-900 border-l border-slate-800 flex flex-col shrink-0 overflow-y-auto custom-scrollbar z-20">
+        <div class="p-5 space-y-5">
+            
+            <!-- Carte à observer -->
+            <div class="bg-slate-800/50 border border-slate-700/50 rounded-2xl overflow-hidden">
+                <div class="p-4">
+                    <h3 class="font-bold text-sm text-slate-200 mb-3 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-amber-400"></span> À observer
+                    </h3>
+                    <p id="info-observe" class="text-sm text-slate-300 bg-slate-900 p-3 rounded-xl border border-slate-800 shadow-inner">Le rapport de vitesse dépend du nombre de dents. Grande roue motrice → petite roue menée = sortie plus rapide.</p>
+                    <div class="mt-3 text-xs text-slate-400 border-l-2 border-slate-700 pl-3 py-1">
+                        <strong>Nuance :</strong> <span id="info-nuance">Dans le modèle du cours, deux engrenages sont réversibles.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carte Formule (Optionnelle selon le système) -->
+            <div id="formula-card" class="bg-cyan-500/10 border border-cyan-500/25 rounded-2xl overflow-hidden">
+                <div class="p-4 space-y-3">
+                    <h3 class="font-bold text-sm text-cyan-300 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400"></span> Formule de calcul d'engrènement
+                    </h3>
+                    <div id="formula-display" class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 text-center shadow-inner overflow-x-auto text-slate-100 font-bold">
+              <div class="flex items-center justify-center gap-1 text-slate-100 whitespace-nowrap">
+                <span class="text-3xl font-black mr-1">Rv</span>
+                <span class="text-3xl font-black mx-1">=</span>
+                <span class="inline-flex flex-col items-center justify-center mx-1 align-middle leading-none min-w-[2.2rem]">
+                  <span class="text-2xl font-black leading-none">N₁</span>
+                  <span class="w-full border-t-4 border-slate-100 my-1 rounded-full"></span>
+                  <span class="text-2xl font-black leading-none">N₂</span>
+                </span>
+                <span class="text-3xl font-black mx-1">=</span>
+                <span class="inline-flex flex-col items-center justify-center mx-1 align-middle leading-none min-w-[2.2rem]">
+                  <span class="text-2xl font-black leading-none">V₂</span>
+                  <span class="w-full border-t-4 border-slate-100 my-1 rounded-full"></span>
+                  <span class="text-2xl font-black leading-none">V₁</span>
+                </span>
+              </div>
+            </div>
+                    <div id="formula-legend" class="grid grid-cols-1 gap-1 text-xs text-cyan-100 bg-slate-950/50 border border-cyan-500/10 rounded-xl p-3"><div>Rv = rapport de vitesse</div><div>N = nombre de dents</div><div>V = vitesse de rotation</div></div>
+                    <p id="formula-note" class="text-xs leading-relaxed text-cyan-100">Pour les engrenages et les chaînes avec roues dentées : utiliser N, le nombre de dents.</p>
+                </div>
+            </div>
+
+            <!-- Analyse ST/STE (Avantages, limites et erreurs à éviter) -->
+            <div class="bg-slate-800/50 border border-slate-700/50 rounded-2xl overflow-hidden">
+                <div class="p-4 space-y-4">
+                    <h3 class="font-bold text-sm text-slate-200 flex items-center gap-2">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" class="text-cyan-400" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                        Analyse ST/STE
+                    </h3>
+                    <div>
+                        <h4 class="text-xs font-bold text-emerald-400 flex items-center gap-1.5 mb-2">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            Avantages
+                        </h4>
+                        <ul id="list-advantages" class="space-y-1.5">
+            <li class="text-sm text-slate-300 flex items-start gap-2 before:content-['•'] before:text-emerald-500">Aucun glissement</li>
+          
+            <li class="text-sm text-slate-300 flex items-start gap-2 before:content-['•'] before:text-emerald-500">Transmission précise</li>
+          
+            <li class="text-sm text-slate-300 flex items-start gap-2 before:content-['•'] before:text-emerald-500">Peut transmettre de grands efforts</li>
+          </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-amber-400 flex items-center gap-1.5 mb-2">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            Limites
+                        </h4>
+                        <ul id="list-limits" class="space-y-1.5">
+            <li class="text-sm text-slate-300 flex items-start gap-2 before:content-['•'] before:text-amber-500">Peut être bruyant</li>
+          
+            <li class="text-sm text-slate-300 flex items-start gap-2 before:content-['•'] before:text-amber-500">Lubrification nécessaire</li>
+          
+            <li class="text-sm text-slate-300 flex items-start gap-2 before:content-['•'] before:text-amber-500">Coût de fabrication</li>
+          </ul>
+                    </div>
+                    <div class="bg-red-500/5 p-3 rounded-xl border border-red-500/10">
+                        <h4 class="text-xs font-bold text-red-400 flex items-center gap-1.5 mb-2">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                            Erreurs fréquentes
+                        </h4>
+                        <ul id="list-errors" class="space-y-1.5">
+            <li class="text-xs text-slate-300 flex items-start gap-2 before:content-['×'] before:text-red-500/50">Dire que les deux roues tournent dans le même sens</li>
+          
+            <li class="text-xs text-slate-300 flex items-start gap-2 before:content-['×'] before:text-red-500/50">Oublier que la taille influence la vitesse</li>
+          </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Défi interactif de réflexion -->
+            <div id="challenge-card" class="bg-indigo-500/10 border border-indigo-500/20 rounded-2xl overflow-hidden cursor-pointer transition-colors hover:bg-indigo-500/20 select-none">
+                <div class="p-4">
+                    <h3 class="font-bold text-sm text-indigo-300 mb-2 flex justify-between items-center">
+                        Question de réflexion
+                        <span id="btn-toggle-answer" class="text-[10px] bg-indigo-500/30 px-2 py-1 rounded-full text-indigo-200">Voir la réponse</span>
+                    </h3>
+                    <p id="challenge-question" class="text-sm text-slate-200 font-medium mb-3">Si la pièce 1 est deux fois plus grande, la pièce 2 tournera-t-elle 2x plus vite ou 2x plus lentement ?</p>
+                    <div id="challenge-answer-box" class="mt-3 pt-3 border-t border-indigo-500/30 text-sm text-indigo-100 bg-indigo-900/40 p-3 rounded-xl hidden">
+                        <strong class="text-indigo-300">Réponse :</strong> <span id="challenge-answer">Elle tournera 2x plus vite. La petite roue doit faire plus de tours pour compenser son petit nombre de dents et suivre la grande roue.</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </aside>
+
+    <script>
+        // ============================================================================
+        // DONNÉES PÉDAGOGIQUES COMPLÈTES (CONFORMES EXAMEN MINISTÈRE ST/STE SEC 4)
+        // ============================================================================
+        const SYSTEMS = {
+          transmission: [
+            { id: "gears", name: "Engrenages (roues dentées)", family: "Transmission", input: "Rotation", output: "Rotation", reversible: true, sizes: true, direction: "Sens contraires", summary: "Deux roues dentées s’engrènent pour transmettre une rotation avec précision.", keyRule: "Le rapport de vitesse dépend du nombre de dents. Grande roue motrice → petite roue menée = sortie plus rapide.", nuance: "Dans le modèle du cours, deux engrenages sont réversibles.", advantages: ["Aucun glissement", "Transmission précise", "Peut transmettre de grands efforts"], limits: ["Peut être bruyant", "Lubrification nécessaire", "Coût de fabrication"], errors: ["Dire que les deux roues tournent dans le même sens", "Oublier que la taille influence la vitesse"], challenge: "Si la pièce 1 est deux fois plus grande, la pièce 2 tournera-t-elle 2x plus vite ou 2x plus lentement ?", answer: "Elle tournera 2x plus vite. La petite roue doit faire plus de tours pour compenser son petit nombre de dents et suivre la grande roue." },
+            { id: "friction", name: "Roues de friction", family: "Transmission", input: "Rotation", output: "Rotation", reversible: true, sizes: true, direction: "Sens contraires", summary: "Deux roues lisses en contact transmettent la rotation grâce à l’adhérence.", keyRule: "Le contact et l’adhérence sont essentiels. Si la force est trop grande, il y a glissement.", nuance: "Ce glissement agit comme une sécurité pour ne pas briser le moteur.", advantages: ["Système simple", "Silencieux", "Glissement protecteur"], limits: ["Glissement possible", "Usure des surfaces", "Saleté affecte l'adhérence"], errors: ["Oublier le rôle de l’adhérence", "Croire que c’est aussi précis qu’un système à dents"], challenge: "Pourquoi les roues de friction sont-elles inefficaces si elles sont couvertes d'huile ?", answer: "L'huile est un lubrifiant. Elle réduit drastiquement le frottement (l'adhérence) entre les deux roues, ce qui provoque un glissement continu sans transmettre le mouvement." },
+            { id: "belt", name: "Courroie et poulies", family: "Transmission", input: "Rotation", output: "Rotation", reversible: true, sizes: true, direction: "Même sens", summary: "Une courroie relie deux poulies pour transmettre une rotation entre axes éloignés.", keyRule: "Avec une courroie non croisée, les poulies tournent dans le même sens.", nuance: "La tension de la courroie est cruciale. Une courroie lâche glissera.", advantages: ["Relie des axes éloignés", "Souple", "Silencieux"], limits: ["Glissement possible", "Rupture de courroie", "Nécessite un tendeur"], errors: ["Dire que les poulies tournent en sens contraires (si non croisée)", "Confondre courroie et chaîne"], challenge: "Que se passerait-il si on croisait la courroie en forme de '8' ?", answer: "Le sens de rotation s'inverserait. La poulie menée tournerait alors dans le sens contraire de la poulie motrice." },
+            { id: "chain", name: "Chaîne et roues dentées", family: "Transmission", input: "Rotation", output: "Rotation", reversible: true, sizes: true, direction: "Même sens", summary: "Une chaîne s'insère dans des dents pour transmettre une rotation sans glissement.", keyRule: "Réunit les avantages de l'engrenage et de la courroie.", nuance: "Les maillons nécessitent un entretien régulier pour ne pas gripper.", advantages: ["Aucun glissement", "Grandes forces", "Axes éloignés"], limits: ["Entretien (lubrification)", "Bruyant", "Déraillement"], errors: ["Penser qu’elle peut glisser facilement", "Oublier l'alignement"], challenge: "Sur un vélo, la roue dentée avant (pédalier) est-elle l'organe moteur ou mené ?", answer: "C'est l'organe moteur. C'est le pédalier qui reçoit directement la force de vos jambes pour ensuite l'appliquer sur la chaîne." },
+            { id: "worm", name: "Vis sans fin et roue", family: "Transmission", input: "Rotation", output: "Rotation lente", reversible: false, sizes: false, direction: "Axes perpendiculaires", summary: "Une vis sans fin entraîne une roue dentée avec une forte diminution de vitesse.", keyRule: "Système NON réversible : la vis est toujours l'organe moteur.", nuance: "Cette irréversibilité permet de bloquer le mécanisme (treuil).", advantages: ["Réduction de vitesse énorme", "Précision", "Bloque le retour (sécurité)"], limits: ["Frottements élevés", "Usure rapide", "Chaleur"], errors: ["Dire que c'est réversible", "Ne pas identifier les axes perpendiculaires"], challenge: "Pourquoi utilise-t-on ce système pour les clés (chevilles) d'une guitare ?", answer: "Grâce à son irréversibilité ! La tension énorme de la corde tire sur la roue dentée, mais comme la roue ne peut pas forcer la vis à tourner, la corde ne se désaccorde pas toute seule." }
+          ],
+          transformation: [
+            { id: "rack", name: "Pignon et crémaillère", family: "Transformation", input: "Rotation", output: "Translation", reversible: true, sizes: true, direction: "Rotation ↔ Translation", summary: "Un pignon tourne pour faire translater une crémaillère, ou inversement.", keyRule: "Système réversible. Observez la main : pousser la crémaillère fait tourner le pignon.", nuance: "Le mouvement de translation est limité par la longueur.", advantages: ["Sans glissement", "Précis", "Force constante"], limits: ["Course limitée", "Lubrification", "Denture exposée"], errors: ["Dire que la sortie est obligatoirement une rotation", "Ignorer la réversibilité"], challenge: "Dans une direction de voiture, le volant est-il relié au pignon ou à la crémaillère ?", answer: "Au pignon. En tournant le volant (rotation), vous faites tourner le pignon qui déplace ensuite la crémaillère vers la gauche ou la droite (translation) pour orienter les roues." },
+            { id: "cam", name: "Came et tige poussoir", family: "Transformation", input: "Rotation", output: "Va-et-vient", reversible: false, sizes: false, direction: "Rotation → Translation alt.", summary: "La rotation d'une came pousse une tige. La FORME détermine le mouvement.", keyRule: "NON réversible. La forme de la came dicte le graphique de position.", nuance: "Le profil en œuf génère 1 pic par tour, l'ovale 2 pics.", advantages: ["Mouvements complexes et rythmés", "Idéal pour soupapes"], limits: ["Frottement important", "Ressort obligatoire", "Vitesse limitée"], errors: ["Dire que la tige monte à vitesse constante", "Croire que c'est réversible"], challenge: "Observez le graphique : pourquoi la tige reste-t-elle parfois immobile ?", answer: "Lorsque la partie parfaitement circulaire (non excentrique) de la came frotte sous la tige, le rayon ne change pas. La tige n'est donc ni poussée ni relâchée, elle reste immobile." },
+            { id: "crank", name: "Bielle et manivelle", family: "Transformation", input: "Rotation", output: "Va-et-vient", reversible: true, sizes: true, direction: "Rotation ↔ Translation alt.", summary: "Une manivelle en rotation tire/pousse une bielle pour translater un piston.", keyRule: "Pour augmenter l'amplitude du mouvement de la bielle (sa distance), il faut la fixer plus loin du centre de rotation de la manivelle.", nuance: "La vitesse du piston n'est pas constante (points morts).", advantages: ["Convertit les explosions en rotation", "Supporte de grandes forces"], limits: ["Points morts", "Beaucoup de pièces", "Lubrification"], errors: ["Dire que la translation est uniforme", "Oublier les points morts"], challenge: "Comment doubler la distance totale parcourue par le piston (son amplitude) ?", answer: "Il faut doubler le rayon de la manivelle (la distance entre son centre de rotation et le point de fixation de la bielle)." },
+            { id: "screwnut", name: "Vis et écrou", family: "Transformation", input: "Rotation", output: "Translation", reversible: false, sizes: false, direction: "Rotation → Translation", summary: "Transforme une rotation en translation via deux types de montages.", keyRule: "Type 1 : La vis tourne, l'écrou translate. Type 2 : L'écrou tourne, la vis translate.", nuance: "Ce système n'est généralement PAS réversible (frottements).", advantages: ["Précision chirurgicale", "Démultiplication énorme", "Maintient sa position"], limits: ["Lent", "Frottements majeurs", "Usure", "Course limitée"], errors: ["Confondre Type 1 et 2", "Croire qu'on peut pousser pour faire tourner"], challenge: "Observez l'animation : dans quel montage l'écrou effectue-t-il une rotation sur lui-même ?", answer: "C'est dans le montage de Type 2. La vis est bloquée en rotation et c'est l'écrou qui tourne sur place, ce qui force la vis à se translater." }
+          ]
+        };
+
+        // ============================================================================
+        // ÉTAT GLOBALE DE L'APPLICATION
+        // ============================================================================
+        const state = {
+          category: "transmission",
+          activeId: "gears",
+          playing: true,
+          speed: 2,
+          driver: 1,
+          rotDir: 1,
+          r1: 45,
+          r2: 70,
+          variant: 1,
+          camAmplitude: 20,
+          angle: 0,
+          showAnswer: false
+        };
+
+        let lastTime = performance.now();
+        let animationFrameId = null;
+
+        // ============================================================================
+        // VÉLO / ICÔNES SVG ET SUPPORTS VISUELS
+        // ============================================================================
+        const ICONS = {
+          play: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>',
+          pause: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>'
+        };
+
+        
+        // ============================================================================
+        // GÉRATEURS DE PIÈCES SVG GRAPHICS (PRECISE DRAWING)
+        // ============================================================================
+        function drawGear(r, angle, color, N, prefix) {
+          const step = 360 / N;
+          let teethHTML = '';
+          for (let i = 0; i < N; i++) {
+            teethHTML += `<path d="M -4 ${-r + 2} L -2 ${-(r + 8)} L 2 ${-(r + 8)} L 4 ${-r + 2} Z" fill="${color}" stroke="#020617" stroke-width="1" transform="rotate(${i * step})" />`;
+          }
+          return `
+            <g id="${prefix}-gear-rotate-group" transform="rotate(${angle})">
+              ${teethHTML}
+              <circle cx="0" cy="0" r="${r}" fill="url(#metalGrad)" stroke="${color}" stroke-width="4" />
+              <circle cx="0" cy="0" r="${r * 0.4}" fill="#0f172a" opacity="0.6" />
+              <circle cx="${r * 0.25}" cy="0" r="${r * 0.1}" fill="#020617" />
+              <circle cx="0" cy="${r * 0.25}" r="${r * 0.1}" fill="#020617" />
+              <circle cx="${-r * 0.25}" cy="0" r="${r * 0.1}" fill="#020617" />
+              <circle cx="0" cy="${-r * 0.25}" r="${r * 0.1}" fill="#020617" />
+              <circle cx="0" cy="0" r="8" fill="#020617" stroke="${color}" stroke-width="3" />
+            </g>
+          `;
+        }
+
+        function drawWheel(r, angle, color) {
+          return `
+            <g transform="rotate(${angle})">
+              <circle cx="0" cy="0" r="${r}" fill="url(#metalGrad)" stroke="${color}" stroke-width="4" />
+              <circle cx="0" cy="0" r="${r * 0.6}" fill="#0f172a" opacity="0.5" />
+              <line x1="${-r * 0.6}" y1="0" x2="${r * 0.6}" y2="0" stroke="${color}" stroke-width="4" opacity="0.6" />
+              <line x1="0" y1="${-r * 0.6}" x2="0" y2="${r * 0.6}" stroke="${color}" stroke-width="4" opacity="0.6" transform="rotate(45)" />
+              <circle cx="0" cy="0" r="10" fill="#020617" stroke="${color}" stroke-width="3" />
+            </g>
+          `;
+        }
+
+        function drawHand(type, r, angle, x, y, flip, hideCrank = false) {
+          const handColor = "#f97316";
+          const handShadow = "#ea580c";
+          const outline = "#7c2d12";
+          const flipped = flip ? `scale(-1, 1)` : `scale(1, 1)`;
+
+          const glove = `
+            <g class="motor-glove">
+              <path d="M 40 -6 C 60 -10, 90 -12, 140 -12 L 140 28 C 90 28, 60 24, 40 22 Z" fill="#2563eb" stroke="#1e3a8a" stroke-width="2" stroke-linejoin="round" />
+              <rect x="36" y="-10" width="10" height="34" rx="3" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2" />
+              <path d="M 30 -8 L 40 -6 L 38 22 L 28 20 Z" fill="${handShadow}" stroke="${outline}" stroke-width="2" stroke-linejoin="round" />
+              <rect x="18" y="-4" width="18" height="32" rx="4" fill="${handColor}" stroke="${outline}" stroke-width="2" />
+              <path d="M 18 4 L 10 4 C 6 4, 6 12, 10 12 L 18 12" fill="${handShadow}" stroke="${outline}" stroke-width="2" stroke-linejoin="round" />
+              <path d="M 18 12 L 12 12 C 8 12, 8 20, 12 20 L 18 20" fill="${handShadow}" stroke="${outline}" stroke-width="2" stroke-linejoin="round" />
+              <path d="M 18 20 L 14 20 C 10 20, 10 28, 14 28 L 18 28" fill="${handShadow}" stroke="${outline}" stroke-width="2" stroke-linejoin="round" />
+              <path d="M 18 -4 L 4 -4 C 0 -4, 0 4, 4 4 L 18 4" fill="${handColor}" stroke="${outline}" stroke-width="2" stroke-linejoin="round" />
+              <path d="M 4 -3 C 1 -3, 1 3, 4 3" fill="#fed7aa" opacity="0.4" />
+              <path d="M 26 -4 C 14 -4, 10 8, 14 14 C 18 16, 24 10, 26 4 Z" fill="${handShadow}" stroke="${outline}" stroke-width="2" stroke-linejoin="round" />
+            </g>
+          `;
+
+          if (type === "translate") {
+            return `<g transform="translate(${x}, ${y})"><g transform="${flipped}">${glove}</g></g>`;
+          }
+
+          if (type === "sideCrank") {
+            const cy = r * Math.sin(angle * Math.PI / 180);
+            return `
+              <g transform="translate(${x}, ${y})">
+                <ellipse cx="0" cy="0" rx="8" ry="${r}" fill="#334155" stroke="#0f172a" stroke-width="2" />
+                <g transform="translate(0, ${cy})">
+                  <circle cx="${flip ? 8 : -8}" cy="0" r="4" fill="#1e293b" stroke="#0f172a" stroke-width="1" />
+                  <g transform="${flipped}"><g transform="translate(8, 0)">${glove}</g></g>
+                </g>
+              </g>
+            `;
+          }
+
+          return `
+            <g transform="translate(${x}, ${y}) rotate(${angle})">
+              ${!hideCrank ? `
+                <line x1="0" y1="0" x2="${r * 0.8}" y2="0" stroke="#475569" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 4" />
+                <circle cx="0" cy="0" r="6" fill="#0f172a" />
+              ` : ''}
+              <g transform="translate(${r * 0.8}, 0)">
+                ${!hideCrank ? `<circle cx="0" cy="0" r="4" fill="#1e293b" stroke="#0f172a" stroke-width="1.5" />` : ''}
+                <g transform="rotate(${-angle}) ${flipped}">${glove}</g>
+              </g>
+            </g>
+          `;
+        }
+
+        function drawPartLabel(x, y, color, label, stats = []) {
+          const height = 32 + stats.length * 16;
+          let statsHTML = stats.map((stat, i) => `
+            <text x="0" y="${24 + i * 14}" text-anchor="middle" fill="#cbd5e1" font-size="11" font-weight="500">${stat}</text>
+          `).join('');
+          return `
+            <g transform="translate(${x},${y})">
+              <rect x="-65" y="-16" width="130" height="${height}" rx="8" fill="#020617" stroke="${color}" stroke-width="2" opacity="0.9" />
+              <text x="0" y="4" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="bold" letter-spacing="0.5">${label}</text>
+              ${statsHTML}
+            </g>
+          `;
+        }
+
+        
+        // ============================================================================
+        // OUTILS DE CALCULS DE FORMES GÉOMÉTRIQUES POUR CAME & GUIDE-TIGE
+        // ============================================================================
+        function getCamPoints(v, amplitude = 20) {
+          const pts = [];
+          for (let i = 0; i < 360; i += 5) {
+            const t = i * Math.PI / 180;
+            let x, y, r;
+            if (v === 1) { 
+              r = 30 + amplitude * Math.pow((Math.cos(t) + 1) / 2, 4); 
+              x = r * Math.cos(t); 
+              y = r * Math.sin(t); 
+            } else if (v === 2) { 
+              r = 40 + amplitude * Math.cos(2 * t); 
+              x = r * Math.cos(t); 
+              y = r * Math.sin(t); 
+            } else { 
+              x = 28 * Math.cos(t); 
+              y = amplitude + 28 * Math.sin(t); 
+            }
+            pts.push({ x, y });
+          }
+          return pts;
+        }
+
+        function getFollowerY(angleDeg, pts) {
+          const a = angleDeg * Math.PI / 180;
+          const sinA = Math.sin(a); 
+          const cosA = Math.cos(a);
+          let minY = Infinity;
+          for (let pt of pts) {
+            const yRot = pt.x * sinA + pt.y * cosA;
+            if (yRot < minY) minY = yRot;
+          }
+          return minY;
+        }
+
+        
+        // ============================================================================
+        // MOTEUR CINETIQUE RENDERING ET UPDATE DE L'SVG SECONDE PAR SECONDE
+        // ============================================================================
+        function driverRPM() {
+          return state.speed * 15;
+        }
+
+        function buildMechanism() {
+          const group = document.getElementById("kinematic-group");
+          const active = SYSTEMS[state.category].find(s => s.id === state.activeId);
+          if (!active) return;
+
+          const colorA = state.driver === 1 ? "#fbbf24" : "#818cf8"; 
+          const colorB = state.driver === 2 ? "#fbbf24" : "#e879f9"; 
+          const gap = state.r1 + state.r2 + 6;
+          const baseRPM = driverRPM();
+
+          let html = '';
+
+          // Gestion de l'affichage d'avertissement de blocage non-réversible
+          const blocked = !active.reversible && state.driver === 2 && active.id !== "screwnut";
+          const blockScreen = document.getElementById("block-screen");
+          if (blocked) {
+            blockScreen.classList.remove("hidden");
+            blockScreen.classList.add("flex");
+          } else {
+            blockScreen.classList.add("hidden");
+            blockScreen.classList.remove("flex");
+          }
+
+          // 1. ENGRENAGES
+          if (active.id === "gears") {
+            const N1 = Math.max(12, Math.round((2 * Math.PI * state.r1) / 12));
+            const N2 = Math.max(12, Math.round((2 * Math.PI * state.r2) / 12));
+            const actualRatio = N1 / N2; 
+            const a1 = state.driver === 1 ? state.angle : -state.angle / actualRatio; 
+            const a2_offset = (state.driver === 2 ? state.angle : -state.angle * actualRatio) + (360 / N2 / 2) - 180;
+
+            const S1 = state.driver === 1 ? baseRPM : baseRPM / actualRatio;
+            const S2 = state.driver === 2 ? baseRPM : baseRPM * actualRatio;
+
+            html += `
+              <g transform="translate(${-gap/2}, 0)">${drawGear(state.r1, a1, colorA, N1, 'g1')}</g>
+              <g transform="translate(${gap/2}, 0)">${drawGear(state.r2, a2_offset, colorB, N2, 'g2')}</g>
+              ${drawPartLabel(-gap/2, -170, colorA, "Roue 1", [`Dents : ${N1}`, `Vit. : ${S1.toFixed(1)} tr/min`])}
+              ${drawPartLabel(gap/2, -170, colorB, "Roue 2", [`Dents : ${N2}`, `Vit. : ${S2.toFixed(1)} tr/min`])}
+              ${state.driver === 1 ? drawHand("rotate", state.r1, a1, -gap/2, 0, true) : ''}
+              ${state.driver === 2 ? drawHand("rotate", state.r2, a2_offset, gap/2, 0, false) : ''}
+            `;
+          } 
+          
+          // 2. ROUES DE FRICTION
+          else if (active.id === "friction") {
+            const centerDistance = state.r1 + state.r2;
+            const contactX = -centerDistance / 2 + state.r1;
+            const actualRatio = state.r1 / state.r2;
+            const a1 = state.driver === 1 ? state.angle : -state.angle / actualRatio;
+            const a2 = state.driver === 2 ? state.angle : -state.angle * actualRatio;
+
+            const S1 = state.driver === 1 ? baseRPM : baseRPM / actualRatio;
+            const S2 = state.driver === 2 ? baseRPM : baseRPM * actualRatio;
+
+            html += `
+              <g transform="translate(${-centerDistance/2}, 0)">${drawWheel(state.r1, a1, colorA)}</g>
+              <g transform="translate(${centerDistance/2}, 0)">${drawWheel(state.r2, a2, colorB)}</g>
+              ${drawPartLabel(-centerDistance/2, -170, colorA, "Roue 1", [`Rayon : ${state.r1} mm`, `Vit. : ${S1.toFixed(1)} tr/min`])}
+              ${drawPartLabel(centerDistance/2, -170, colorB, "Roue 2", [`Rayon : ${state.r2} mm`, `Vit. : ${S2.toFixed(1)} tr/min`])}
+              ${state.driver === 1 ? drawHand("rotate", state.r1, a1, -centerDistance/2, 0, true) : ''}
+              ${state.driver === 2 ? drawHand("rotate", state.r2, a2, centerDistance/2, 0, false) : ''}
+              <circle cx="${contactX}" cy="0" r="6" fill="#ef4444" opacity="0.8" class="animate-pulse" />
+            `;
+          }
+
+          // 3. POULES & COURROIE / CHAINE ET ROUES DENTÉES
+          else if (active.id === "belt" || active.id === "chain") {
+            const N1 = Math.round(state.r1 / 3);
+            const N2 = Math.round(state.r2 / 3);
+            const actualRatio = active.id === "chain" ? N1 / N2 : state.r1 / state.r2;
+            const a1 = state.driver === 1 ? state.angle : state.angle / actualRatio;
+            const a2 = state.driver === 2 ? state.angle : state.angle * actualRatio;
+            const beltOffset = -a1 * (Math.PI / 180) * state.r1;
+            const path = `M -150 ${-state.r1} L 150 ${-state.r2} A ${state.r2} ${state.r2} 0 0 1 150 ${state.r2} L -150 ${state.r1} A ${state.r1} ${state.r1} 0 0 1 -150 ${-state.r1}`;
+            
+            const S1 = state.driver === 1 ? baseRPM : baseRPM / actualRatio;
+            const S2 = state.driver === 2 ? baseRPM : baseRPM * actualRatio;
+
+
+
+            html += `
+              <path id="belt-path" d="${path}" fill="none" stroke="${active.id === 'chain' ? '#64748b' : '#1e293b'}" stroke-width="${active.id === 'chain' ? 8 : 14}" stroke-dasharray="${active.id === 'chain' ? '12 8' : 'none'}" stroke-dashoffset="${beltOffset}" />
+              <g transform="translate(-150, 0)">${active.id === "chain" ? drawGear(state.r1, a1, colorA, N1, 'c1') : drawWheel(state.r1, a1, colorA)}</g>
+              <g transform="translate(150, 0)">${active.id === "chain" ? drawGear(state.r2, a2, colorB, N2, 'c2') : drawWheel(state.r2, a2, colorB)}</g>
+              ${drawPartLabel(-150, -170, colorA, active.id === "chain" ? "Roue 1" : "Poulie 1", [active.id === "chain" ? `Dents : ${N1}` : `Rayon : ${state.r1} mm`, `Vit. : ${S1.toFixed(1)} tr/min`])}
+              ${drawPartLabel(150, -170, colorB, active.id === "chain" ? "Roue 2" : "Poulie 2", [active.id === "chain" ? `Dents : ${N2}` : `Rayon : ${state.r2} mm`, `Vit. : ${S2.toFixed(1)} tr/min`])}
+              ${state.driver === 1 ? drawHand("rotate", state.r1, a1, -150, 0, true) : ''}
+              ${state.driver === 2 ? drawHand("rotate", state.r2, a2, 150, 0, false) : ''}
+            `;
+          }
+
+          // 4. PIGNON ET CRÉMAILLÈRE
+          else if (active.id === "rack") {
+            const N1 = Math.max(12, Math.round((2 * Math.PI * state.r1) / 12));
+            const p = (2 * Math.PI * state.r1) / N1;
+            const a1 = state.angle;
+            const rackX = -a1 * (Math.PI / 180) * state.r1;
+
+            const S1 = baseRPM;
+            const vRack = (S1 / 60) * (N1 * p);
+
+            // Limitation physique de course du pignon
+            const limit = (140 / state.r1) * (180 / Math.PI);
+            const isAtLimit = Math.abs(a1) >= limit - 1;
+
+            html += `
+              <g transform="translate(0, ${-state.r1})">${drawGear(state.r1, a1, colorA, N1, 'g1')}</g>
+              
+              <!-- Crémaillère dynamique -->
+              <g id="rack-element" transform="translate(${rackX}, 0)">
+                <rect x="-200" y="8" width="400" height="24" rx="4" fill="url(#metalGrad)" stroke="${colorB}" stroke-width="4" />
+                <g transform="translate(-200, 0)">
+                  ${Array.from({ length: Math.floor(400 / p) }).map((_, i) => `
+                    <path d="M ${i * p + p/2 - 4} 8 L ${i * p + p/2 - 2} -2 L ${i * p + p/2 + 2} -2 L ${i * p + p/2 + 4} 8 Z" fill="${colorB}" stroke="#020617" stroke-width="1" />
+                  `).join('')}
+                </g>
+              </g>
+
+              ${drawPartLabel(0, -170, colorA, "Pignon", [`Dents : ${N1}`, `Vit. : ${S1.toFixed(1)} tr/min`])}
+              ${drawPartLabel(0, 100, colorB, "Crémaillère", ["Dents identiques", `Vit. : ${Math.abs(vRack).toFixed(1)} mm/s`])}
+              ${state.driver === 1 ? drawHand("rotate", state.r1, a1, 0, -state.r1, true) : ''}
+              ${state.driver === 2 ? drawHand("translate", 40, a1, rackX + 160, 0, false) : ''}
+            `;
+
+            if (isAtLimit) {
+              html += `
+                <g transform="translate(0, 160)">
+                  <rect x="-160" y="-16" width="320" height="32" rx="16" fill="#ef4444" opacity="0.95" />
+                  <text x="0" y="4" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" class="animate-pulse">
+                    FIN DE COURSE - INVERSEZ LE SENS ↺ ↻
+                  </text>
+                </g>
+              `;
+            }
+          }
+
+          // 5. CAME ET TIGE POUSSOIR
+          else if (active.id === "cam") {
+            const a1 = state.angle;
+            const camPts = getCamPoints(state.variant, state.camAmplitude);
+            const currentFollowerY = getFollowerY(a1, camPts);
+
+            let graphPts = [];
+            for (let i = 0; i <= 100; i++) {
+              let y = getFollowerY((i / 100) * 360, camPts);
+              graphPts.push(`${i * 2},${y * 1.5 + 140}`);
+            }
+            const graphD = `M ${graphPts.join(' L ')}`;
+            const dotX = ((a1 % 360 + 360) % 360) / 360 * 200;
+            const dotY = currentFollowerY * 1.5 + 140;
+            const camPathD = `M ${camPts.map(p => `${p.x},${p.y}`).join(' L ')} Z`;
+
+            html += `
+              <g transform="translate(-100, 30)">
+                <rect x="-24" y="-140" width="48" height="60" rx="6" fill="#0f172a" stroke="#334155" stroke-width="4" />
+                <g transform="translate(0, ${currentFollowerY})">
+                  <rect x="-8" y="-180" width="16" height="180" rx="8" fill="url(#metalGrad)" stroke="${colorB}" stroke-width="3" />
+                  <path d="M -16 0 L 16 0 L 0 16 Z" fill="${colorB}" />
+                </g>
+                <g transform="rotate(${a1})">
+                   <path d="${camPathD}" fill="url(#metalGrad)" stroke="${colorA}" stroke-width="5" />
+                   <circle cx="0" cy="0" r="8" fill="#0f172a" stroke="${colorA}" stroke-width="3" />
+                </g>
+                ${drawPartLabel(-110, -70, colorA, "Came", [`Amplitude : ${state.camAmplitude} mm`, `Vit. : ${baseRPM.toFixed(1)} tr/min`])}
+                ${drawPartLabel(70, -180, colorB, "Tige", ["Course réglable", "Translation alt."])}
+                ${state.driver === 1 ? drawHand("rotate", 35, a1, 0, 0, true) : ''}
+              </g>
+
+              <!-- Affichage du Graphique de position -->
+              <g transform="translate(40, -80)">
+                <rect x="-20" y="-20" width="250" height="150" fill="#020617" stroke="#1e293b" stroke-width="3" rx="12" />
+                <text x="100" y="0" fill="#cbd5e1" font-size="12" font-weight="bold" text-anchor="middle">POSITION DE LA TIGE</text>
+                <line x1="0" y1="95" x2="200" y2="95" stroke="#334155" stroke-dasharray="4 4" stroke-width="1.5" />
+                <line x1="100" y1="10" x2="100" y2="105" stroke="#334155" stroke-dasharray="4 4" stroke-width="1.5" />
+                <text x="100" y="115" fill="#64748b" font-size="10" text-anchor="middle">Temps (1 tour de came)</text>
+                <path d="${graphD}" fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <line x1="${dotX}" y1="10" x2="${dotX}" y2="100" stroke="#f8fafc" stroke-width="1" stroke-dasharray="2 2" opacity="0.4" />
+                <circle cx="${dotX}" cy="${dotY}" r="5" fill="#f8fafc" stroke="#0ea5e9" stroke-width="2.5" />
+              </g>
+            `;
+          }
+
+          // 6. BIELLE ET MANIVELLE
+          else if (active.id === "crank") {
+            const a1 = state.angle;
+            const R = state.r1; 
+            const L = 150; 
+            const cx = -80 + R * Math.cos(a1 * Math.PI / 180);
+            const cy = R * Math.sin(a1 * Math.PI / 180);
+            const dx = R * Math.cos(a1 * Math.PI / 180);
+            const pistonX = -80 + dx + Math.sqrt(L * L - cy * cy);
+
+            html += `
+              <g transform="translate(0, 10)">
+                <rect x="20" y="-40" width="200" height="80" rx="8" fill="#0f172a" stroke="#334155" stroke-width="5" />
+                <g transform="translate(-80, 0)">
+                  <circle cx="0" cy="0" r="60" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="6 6" />
+                  <g transform="rotate(${a1})">
+                    <line x1="0" y1="0" x2="${R}" y2="0" stroke="${colorA}" stroke-width="12" stroke-linecap="round" />
+                  </g>
+                  <circle cx="0" cy="0" r="10" fill="#0f172a" stroke="${colorA}" stroke-width="4" />
+                  ${state.driver === 1 ? drawHand("rotate", R, a1, 0, 0, true) : ''}
+                </g>
+                
+                <!-- Bielle de liaison -->
+                <line x1="${cx}" y1="${cy}" x2="${pistonX}" y2="0" stroke="#94a3b8" stroke-width="12" stroke-linecap="round" />
+                <circle cx="${cx}" cy="${cy}" r="6" fill="#f8fafc" stroke="${colorA}" stroke-width="3" />
+                <circle cx="${pistonX}" cy="0" r="6" fill="#f8fafc" stroke="${colorB}" stroke-width="3" />
+                
+                <!-- Piston mobile -->
+                <g transform="translate(${pistonX}, 0)">
+                  <rect x="-30" y="-32" width="60" height="64" rx="6" fill="url(#metalGrad)" stroke="${colorB}" stroke-width="5" />
+                </g>
+                
+                ${drawPartLabel(-120, -130, colorA, "Manivelle", [state.driver === 1 ? "Moteur" : "Mené", `Rayon : ${R} mm`, `Vit. : ${baseRPM.toFixed(1)} tr/min`])}
+                ${drawPartLabel(160, -130, colorB, "Piston", [state.driver === 2 ? "Moteur" : "Mené", `Course : ${R*2} mm`, "Translation alt."])}
+                ${state.driver === 2 ? drawHand("translate", 40, pistonX, pistonX + 40, 0, false) : ''}
+              </g>
+            `;
+          }
+
+          // 7. VIS SANS FIN ET ROUE DENTÉE
+          else if (active.id === "worm") {
+            const a1 = state.angle * 3; 
+            const N = 24; 
+            const gearR = 65;
+            const a2 = a1 / N;
+            const pitch = (2 * Math.PI * gearR) / N; 
+            const offset = (a1 / 360) * pitch;
+
+            const S1 = baseRPM * 3;
+            const S2 = S1 / N;
+
+            html += `
+              <g transform="translate(0, -42)">
+                <rect x="-150" y="-25" width="300" height="50" rx="8" fill="url(#cylinder)" stroke="${colorA}" stroke-width="4" />
+                <g clip-path="url(#visClip)">
+                  ${Array.from({ length: 30 }).map((_, i) => {
+                    const x = -200 + i * pitch + (offset % pitch);
+                    return `<path d="M ${x - 8} -25 C ${x} -10, ${x} 10, ${x + 8} 25" fill="none" stroke="${colorA}" stroke-width="6" stroke-linecap="round" opacity="0.8" />`;
+                  }).join('')}
+                </g>
+              </g>
+              <g transform="translate(0, 48)">${drawGear(gearR, a2 + (360/N)/2, colorB, N, 'g1')}</g>
+              ${drawPartLabel(0, -140, colorA, "Vis sans fin", ["1 filet", `Vit. : ${S1.toFixed(1)} tr/min`])}
+              ${drawPartLabel(140, 80, colorB, "Roue dentée", [`Dents : ${N}`, `Vit. : ${S2.toFixed(1)} tr/min`])}
+              ${state.driver === 1 ? drawHand("sideCrank", 25, a1, -170, -42, true) : ''}
+            `;
+          }
+
+          // 8. VIS ET ÉCROU
+          else if (active.id === "screwnut") {
+            const pitch = 16;
+            const a1 = state.angle;
+            const transX = (a1 / 360) * pitch; 
+            const spinOffset = (state.angle / 360) * pitch;
+
+            const S = baseRPM;
+            const V = (S * pitch) / 60; 
+
+            // Limitation de course physique
+            const limit = (120 / 16) * 360;
+            const isAtLimit = Math.abs(a1) >= limit - 1;
+
+            if (state.driver === 1) {
+              // Type 1 : Vis tourne (moteur), écrou se translate
+              html += `
+                <rect x="-240" y="-30" width="20" height="60" fill="#0f172a" stroke="#334155" stroke-width="4" rx="4" />
+                <rect x="220" y="-30" width="20" height="60" fill="#0f172a" stroke="#334155" stroke-width="4" rx="4" />
+                
+                <rect x="-230" y="-15" width="460" height="30" fill="url(#cylinder)" stroke="#fbbf24" stroke-width="3" />
+                <g clip-path="url(#screwClipLong)">
+                  ${Array.from({ length: 45 }).map((_, i) => {
+                    const x = -260 + i * pitch + (spinOffset % pitch);
+                    return `<path d="M ${x - 5} -15 C ${x} -5, ${x} 5, ${x + 5} 15" fill="none" stroke="#fbbf24" stroke-width="4" opacity="0.8" />`;
+                  }).join('')}
+                </g>
+                <line x1="-200" y1="50" x2="200" y2="50" stroke="#334155" stroke-width="6" stroke-linecap="round" />
+
+                <g transform="translate(${transX}, 0)">
+                  <rect x="-8" y="25" width="16" height="25" fill="#0f172a" stroke="#e879f9" stroke-width="2" />
+                  <rect x="-35" y="-35" width="70" height="70" rx="8" fill="url(#cylinder)" stroke="#e879f9" stroke-width="5" />
+                  <circle cx="0" cy="0" r="14" fill="#0f172a" stroke="#e879f9" stroke-width="3" />
+                </g>
+                ${drawPartLabel(-180, -130, "#fbbf24", "Type 1 : Vis", [`Pas : ${pitch} mm`, `Vit. : ${S.toFixed(1)} tr/min`])}
+                ${drawPartLabel(0, -130, "#e879f9", "Écrou", ["Translation", `Vit. : ${Math.abs(V).toFixed(1)} mm/s`])}
+                ${drawHand("sideCrank", 25, a1, -240, -15, true)}
+              `;
+            } else {
+              // Type 2 : Écrou tourne (moteur), vis se translate
+              html += `
+                <path d="M -50 35 L 50 35 L 60 70 L -60 70 Z" fill="#0f172a" stroke="#334155" stroke-width="4" />
+                <line x1="-280" y1="40" x2="-180" y2="40" stroke="#334155" stroke-width="6" stroke-linecap="round" />
+
+                <g transform="translate(${transX}, 0)">
+                  <rect x="-230" y="-15" width="460" height="30" fill="url(#cylinder)" stroke="#e879f9" stroke-width="3" />
+                  <g clip-path="url(#screwClipLong)">
+                    ${Array.from({ length: 45 }).map((_, i) => {
+                      const x = -260 + i * pitch;
+                      return `<path d="M ${x - 5} -15 C ${x} -5, ${x} 5, ${x + 5} 15" fill="none" stroke="#e879f9" stroke-width="4" opacity="0.8" />`;
+                    }).join('')}
+                  </g>
+                  <rect x="-240" y="-25" width="15" height="70" rx="4" fill="#0f172a" stroke="#e879f9" stroke-width="3" />
+                </g>
+
+                <g>
+                  <rect x="-35" y="-35" width="70" height="70" rx="8" fill="url(#cylinder)" stroke="#fbbf24" stroke-width="5" />
+                  <g clip-path="url(#nutClip)">
+                    ${Array.from({ length: 12 }).map((_, i) => {
+                      const angRad = (a1 + i * (360/12)) * Math.PI / 180;
+                      if (Math.cos(angRad) < 0) return ''; 
+                      const y = 35 * Math.sin(angRad);
+                      return `<line x1="-35" y1="${y}" x2="35" y2="${y}" stroke="#fbbf24" stroke-width="3" opacity="0.9" />`;
+                    }).join('')}
+                  </g>
+                </g>
+                ${drawPartLabel(-180, -130, "#e879f9", "Type 2 : Vis", [`Pas : ${pitch} mm`, `Vit. : ${Math.abs(V).toFixed(1)} mm/s`])}
+                ${drawPartLabel(0, -130, "#fbbf24", "Écrou", ["Rotation", `Vit. : ${S.toFixed(1)} tr/min`])}
+                ${drawHand("rotate", 45, a1, 0, 0, false, true)}
+              `;
+            }
+
+            if (isAtLimit) {
+              html += `
+                <g transform="translate(0, 160)">
+                  <rect x="-160" y="-16" width="320" height="32" rx="16" fill="#ef4444" opacity="0.95" />
+                  <text x="0" y="4" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" class="animate-pulse">
+                    FIN DE COURSE - INVERSEZ LE SENS ↺ ↻
+                  </text>
+                </g>
+              `;
+            }
+          }
+
+          group.innerHTML = html;
+        }
+
+        
+        // ============================================================================
+        // ANIMATION ET CONTROLE EN BOUCLE (60 FPS CINEMATIQUE RENDERING)
+        // ============================================================================
+        function animate(now) {
+          const dt = Math.min((now - lastTime) / 1000, 0.1);
+          lastTime = now;
+
+          const active = SYSTEMS[state.category].find(s => s.id === state.activeId);
+          const blocked = !active.reversible && state.driver === 2 && active.id !== "screwnut";
+
+          if (state.playing && !blocked) {
+            // Calcul des limitations de course linéaire
+            let limit = Infinity;
+            if (state.activeId === 'rack') {
+              limit = (140 / state.r1) * (180 / Math.PI);
+            } else if (state.activeId === 'screwnut') {
+              limit = (120 / 16) * 360;
+            }
+
+            state.angle += dt * driverRPM() * 6 * state.rotDir;
+            
+            // Respect de la physique de butée
+            if (state.angle >= limit) state.angle = limit;
+            if (state.angle <= -limit) state.angle = -limit;
+          }
+
+          buildMechanism();
+          animationFrameId = requestAnimationFrame(animate);
+        }
+
+        // ============================================================================
+        // MISE À JOUR DE LA ZONE DOCUMENTATION & THÉORIQUE ST/STE (PANNEAU DROIT)
+        // ============================================================================
+        function updateTheoryCard() {
+          const active = SYSTEMS[state.category].find(s => s.id === state.activeId);
+          if (!active) return;
+
+          // Encart "À observer"
+          document.getElementById("info-observe").innerText = active.keyRule;
+          document.getElementById("info-nuance").innerText = active.nuance;
+
+          // Encart "Analyse"
+          document.getElementById("list-advantages").innerHTML = active.advantages.map(adv => `
+            <li class="text-sm text-slate-300 flex items-start gap-2 before:content-['•'] before:text-emerald-500">${adv}</li>
+          `).join('');
+          document.getElementById("list-limits").innerHTML = active.limits.map(lim => `
+            <li class="text-sm text-slate-300 flex items-start gap-2 before:content-['•'] before:text-amber-500">${lim}</li>
+          `).join('');
+          document.getElementById("list-errors").innerHTML = active.errors.map(err => `
+            <li class="text-xs text-slate-300 flex items-start gap-2 before:content-['×'] before:text-red-500/50">${err}</li>
+          `).join('');
+
+          // Encart "Défi de Réflexion"
+          document.getElementById("challenge-question").innerText = active.challenge;
+          document.getElementById("challenge-answer").innerText = active.answer;
+          
+          if (state.showAnswer) {
+            document.getElementById("challenge-answer-box").classList.remove("hidden");
+            document.getElementById("btn-toggle-answer").innerText = "Masquer";
+          } else {
+            document.getElementById("challenge-answer-box").classList.add("hidden");
+            document.getElementById("btn-toggle-answer").innerText = "Voir la réponse";
+          }
+
+          // Encart "Formules Mathématiques d'entraînement"
+          const formulaCard = document.getElementById("formula-card");
+          const teethFormulaSystems = ["gears", "chain"];
+          const diameterFormulaSystems = ["friction", "belt"];
+
+          if ([...teethFormulaSystems, ...diameterFormulaSystems].includes(active.id)) {
+            formulaCard.classList.remove("hidden");
+            const isTeeth = teethFormulaSystems.includes(active.id);
+
+            const displayHTML = `
+              <div class="flex items-center justify-center gap-1 text-slate-100 whitespace-nowrap">
+                <span class="text-3xl font-black mr-1">Rv</span>
+                <span class="text-3xl font-black mx-1">=</span>
+                <span class="inline-flex flex-col items-center justify-center mx-1 align-middle leading-none min-w-[2.2rem]">
+                  <span class="text-2xl font-black leading-none">${isTeeth ? 'N₁' : 'd₁'}</span>
+                  <span class="w-full border-t-4 border-slate-100 my-1 rounded-full"></span>
+                  <span class="text-2xl font-black leading-none">${isTeeth ? 'N₂' : 'd₂'}</span>
+                </span>
+                <span class="text-3xl font-black mx-1">=</span>
+                <span class="inline-flex flex-col items-center justify-center mx-1 align-middle leading-none min-w-[2.2rem]">
+                  <span class="text-2xl font-black leading-none">V₂</span>
+                  <span class="w-full border-t-4 border-slate-100 my-1 rounded-full"></span>
+                  <span class="text-2xl font-black leading-none">V₁</span>
+                </span>
+              </div>
+            `;
+            document.getElementById("formula-display").innerHTML = displayHTML;
+
+            const legendHTML = isTeeth 
+              ? `<div>Rv = rapport de vitesse</div><div>N = nombre de dents</div><div>V = vitesse de rotation</div>`
+              : `<div>Rv = rapport de vitesse</div><div>d = diamètre</div><div>V = vitesse de rotation</div>`;
+            document.getElementById("formula-legend").innerHTML = legendHTML;
+
+            document.getElementById("formula-note").innerText = isTeeth 
+              ? "Pour les engrenages et les chaînes avec roues dentées : utiliser N, le nombre de dents."
+              : "Pour les roues de friction et les courroies avec poulies : utiliser d, le diamètre des roues ou des poulies.";
+          } else {
+            formulaCard.classList.add("hidden");
+          }
+        }
+
+        
+        // ============================================================================
+        // CONFIGURATION ET RENDU DE L'INTERFACE UTILISATEUR GENERAL
+        // ============================================================================
+        function selectSystem(category, id) {
+          state.category = category;
+          state.activeId = id;
+          state.driver = 1;
+          state.playing = true;
+          state.angle = 0;
+          state.variant = 1;
+          state.camAmplitude = 20;
+          state.showAnswer = false;
+
+          if (id === 'crank') {
+            state.r1 = 40;
+          } else {
+            state.r1 = 45;
+            state.r2 = 70;
+          }
+
+          // Mise à jour de l'affichage des curseurs
+          document.getElementById("slider-size-1").value = state.r1;
+          document.getElementById("slider-size-2").value = state.r2;
+
+          renderMenu();
+          updateUIControls();
+          updateTheoryCard();
+        }
+
+        function renderMenu() {
+          const menu = document.getElementById("system-menu");
+          let html = '';
+
+          const families = [
+            { key: "transmission", title: "Transmission" },
+            { key: "transformation", title: "Transformation" }
+          ];
+
+          families.forEach(fam => {
+            let itemsHTML = SYSTEMS[fam.key].map(item => {
+              const isActive = state.category === fam.key && state.activeId === item.id;
+              return `
+                <button class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition-all ${isActive ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20' : 'text-slate-400 hover:bg-slate-800/50 border border-transparent'}" onclick="selectSystem('${fam.key}', '${item.id}')">
+                  <span>${item.name}</span>
+                  ${isActive ? '<div class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.8)]"></div>' : ''}
+                </button>
+              `;
+            }).join('');
+
+            html += `
+              <div class="mb-6">
+                <h3 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-3 px-2">${fam.title}</h3>
+                <div class="space-y-1">${itemsHTML}</div>
+              </div>
+            `;
+          });
+
+          menu.innerHTML = html;
+        }
+
+        function updateUIControls() {
+          const active = SYSTEMS[state.category].find(s => s.id === state.activeId);
+          if (!active) return;
+
+          // Métadonnées principales
+          document.getElementById("mechanism-title").innerText = active.name;
+          document.getElementById("mechanism-summary").innerText = active.summary;
+          document.getElementById("badge-family").innerText = active.family;
+
+          const revBadge = document.getElementById("badge-reversibility");
+          revBadge.innerText = active.reversible ? "Réversible" : "Non réversible";
+          if (active.reversible) {
+            revBadge.className = "px-3 py-1 rounded-full border text-xs font-medium bg-emerald-500/10 border-emerald-500/30 text-emerald-400";
+          } else {
+            revBadge.className = "px-3 py-1 rounded-full border text-xs font-medium bg-red-500/10 border-red-500/30 text-red-400";
+          }
+
+          // I/O Information top panel
+          document.getElementById("io-indicator").innerText = `ENTRÉE : ${active.input.toUpperCase()} → SORTIE : ${active.output.toUpperCase()}`;
+
+          // Play/Pause icon state
+          document.getElementById("btn-play-pause").innerHTML = state.playing ? ICONS.pause : ICONS.play;
+
+          // Sélection des boutons de direction
+          const btnCW = document.getElementById("btn-dir-clockwise");
+          const btnCCW = document.getElementById("btn-dir-counter");
+          if (state.rotDir === 1) {
+            btnCW.className = "flex-1 text-xs py-1.5 rounded-md font-semibold bg-cyan-500 text-slate-950 transition-colors";
+            btnCCW.className = "flex-1 text-xs py-1.5 rounded-md font-semibold text-slate-400 hover:text-slate-200 transition-colors";
+          } else {
+            btnCW.className = "flex-1 text-xs py-1.5 rounded-md font-semibold text-slate-400 hover:text-slate-200 transition-colors";
+            btnCCW.className = "flex-1 text-xs py-1.5 rounded-md font-semibold bg-cyan-500 text-slate-950 transition-colors";
+          }
+
+          // Configuration visuelle dynamique pour les montages spéciaux
+          const driverContainer = document.getElementById("driver-selector-container");
+          const size1Container = document.getElementById("size-1-container");
+          const size2Container = document.getElementById("size-2-container");
+          const fixedBanner = document.getElementById("fixed-options-banner");
+
+          // Masquage et affichage intelligent par rapport au système sélectionné
+          driverContainer.classList.remove("hidden");
+          size1Container.classList.remove("hidden");
+          size2Container.classList.remove("hidden");
+          fixedBanner.classList.add("hidden");
+          fixedBanner.classList.remove("col-span-2", "col-span-1");
+
+          // Mise à jour des boutons de l'organe moteur
+          const btnDriver1 = document.getElementById("btn-driver-1");
+          const btnDriver2 = document.getElementById("btn-driver-2");
+          document.getElementById("driver-title").innerText = "Organe moteur";
+          btnDriver1.innerText = "Pièce 1";
+          btnDriver2.innerText = "Pièce 2";
+
+          if (state.driver === 1) {
+            btnDriver1.className = "flex-1 text-xs py-1.5 rounded-md font-semibold bg-amber-500 text-slate-950 transition-colors";
+            btnDriver2.className = "flex-1 text-xs py-1.5 rounded-md font-semibold text-slate-400 hover:text-slate-200 transition-colors";
+          } else {
+            btnDriver1.className = "flex-1 text-xs py-1.5 rounded-md font-semibold text-slate-400 hover:text-slate-200 transition-colors";
+            btnDriver2.className = "flex-1 text-xs py-1.5 rounded-md font-semibold bg-amber-500 text-slate-950 transition-colors";
+          }
+
+          if (active.id === "screwnut") {
+            document.getElementById("driver-title").innerText = "Montage vis/écrou";
+            btnDriver1.innerText = "Type 1 (Vis motr.)";
+            btnDriver2.innerText = "Type 2 (Écrou mot.)";
+            size1Container.classList.add("hidden");
+            size2Container.classList.add("hidden");
+            fixedBanner.classList.remove("hidden");
+            fixedBanner.classList.add("col-span-2");
+          } else if (active.id === "cam") {
+            document.getElementById("driver-title").innerText = "Came active";
+            btnDriver1.innerText = "Œuf (1 pic)";
+            btnDriver2.innerText = "Ovale (2 pics)";
+            
+            // On détourne le sélecteur driver pour la forme de la came
+            if (state.variant === 1) {
+              btnDriver1.className = "flex-1 text-xs py-1.5 rounded-md font-semibold bg-cyan-500 text-slate-950 transition-colors";
+              btnDriver2.className = "flex-1 text-xs py-1.5 rounded-md font-semibold text-slate-400 hover:text-slate-200 transition-colors";
+            } else if (state.variant === 2) {
+              btnDriver1.className = "flex-1 text-xs py-1.5 rounded-md font-semibold text-slate-400 hover:text-slate-200 transition-colors";
+              btnDriver2.className = "flex-1 text-xs py-1.5 rounded-md font-semibold bg-cyan-500 text-slate-950 transition-colors";
+            } else {
+              btnDriver1.className = "flex-1 text-xs py-1.5 rounded-md font-semibold text-slate-400 hover:text-slate-200 transition-colors";
+              btnDriver2.className = "flex-1 text-xs py-1.5 rounded-md font-semibold text-slate-400 hover:text-slate-200 transition-colors";
+            }
+
+            document.getElementById("size-1-title").innerText = "Amplitude";
+            document.getElementById("slider-size-1").min = 8;
+            document.getElementById("slider-size-1").max = 30;
+            document.getElementById("slider-size-1").value = state.camAmplitude;
+            document.getElementById("size-1-value").innerText = `${state.camAmplitude} mm`;
+
+            size2Container.classList.add("hidden");
+            fixedBanner.classList.remove("hidden");
+            fixedBanner.classList.add("col-span-1");
+          } else if (active.id === "crank") {
+            document.getElementById("driver-title").innerText = "Organe moteur";
+            btnDriver1.innerText = "Manivelle";
+            btnDriver2.innerText = "Piston";
+
+            document.getElementById("size-1-title").innerText = "Rayon manivelle";
+            document.getElementById("slider-size-1").min = 10;
+            document.getElementById("slider-size-1").max = 60;
+            document.getElementById("slider-size-1").value = state.r1;
+            document.getElementById("size-1-value").innerText = `${state.r1} mm`;
+
+            size2Container.classList.add("hidden");
+            fixedBanner.classList.remove("hidden");
+            fixedBanner.classList.add("col-span-1");
+          } else {
+            // Affichage classique des Sliders de dimensions
+            document.getElementById("size-1-title").innerText = "Taille Pièce 1";
+            document.getElementById("slider-size-1").min = 30;
+            document.getElementById("slider-size-1").max = 85;
+            document.getElementById("slider-size-1").value = state.r1;
+            document.getElementById("size-1-value").innerText = state.r1;
+
+            if (active.id === "rack") {
+              size2Container.classList.add("hidden");
+              fixedBanner.classList.remove("hidden");
+              fixedBanner.classList.add("col-span-1");
+            } else if (!active.sizes) {
+              size1Container.classList.add("hidden");
+              size2Container.classList.add("hidden");
+              fixedBanner.classList.remove("hidden");
+              fixedBanner.classList.add("col-span-2");
+            } else {
+              document.getElementById("size-2-title").innerText = "Taille Pièce 2";
+              document.getElementById("slider-size-2").min = 30;
+              document.getElementById("slider-size-2").max = 85;
+              document.getElementById("slider-size-2").value = state.r2;
+              document.getElementById("size-2-value").innerText = state.r2;
+            }
+          }
+        }
+
+        
+        // ============================================================================
+        // BRANCHEMENTS DES ÉCOUTEURS D'ÉVÉNEMENTS UTILISATEUR (EVENT LISTENERS)
+        // ============================================================================
+        document.getElementById("btn-play-pause").addEventListener("click", () => {
+          const active = SYSTEMS[state.category].find(s => s.id === state.activeId);
+          const blocked = !active.reversible && state.driver === 2 && active.id !== "screwnut";
+          if (!blocked) {
+            state.playing = !state.playing;
+            updateUIControls();
+          }
+        });
+
+        document.getElementById("slider-speed").addEventListener("input", (e) => {
+          state.speed = Number(e.target.value);
+          document.getElementById("speed-label").innerText = `Niv. ${state.speed}`;
+        });
+
+        document.getElementById("btn-dir-clockwise").addEventListener("click", () => {
+          state.rotDir = 1;
+          updateUIControls();
+        });
+
+        document.getElementById("btn-dir-counter").addEventListener("click", () => {
+          state.rotDir = -1;
+          updateUIControls();
+        });
+
+        document.getElementById("btn-driver-1").addEventListener("click", () => {
+          if (state.activeId === "cam") {
+            state.variant = 1;
+          } else {
+            state.driver = 1;
+          }
+          updateUIControls();
+          updateTheoryCard();
+        });
+
+        document.getElementById("btn-driver-2").addEventListener("click", () => {
+          if (state.activeId === "cam") {
+            state.variant = 2;
+          } else {
+            state.driver = 2;
+          }
+          updateUIControls();
+          updateTheoryCard();
+        });
+
+        document.getElementById("slider-size-1").addEventListener("input", (e) => {
+          const val = Number(e.target.value);
+          if (state.activeId === "cam") {
+            state.camAmplitude = val;
+            document.getElementById("size-1-value").innerText = `${val} mm`;
+          } else if (state.activeId === "crank") {
+            state.r1 = val;
+            document.getElementById("size-1-value").innerText = `${val} mm`;
+          } else {
+            state.r1 = val;
+            document.getElementById("size-1-value").innerText = val;
+          }
+          updateTheoryCard();
+        });
+
+        document.getElementById("slider-size-2").addEventListener("input", (e) => {
+          const val = Number(e.target.value);
+          state.r2 = val;
+          document.getElementById("size-2-value").innerText = val;
+          updateTheoryCard();
+        });
+
+        document.getElementById("btn-force-driver").addEventListener("click", () => {
+          state.driver = 1;
+          updateUIControls();
+          updateTheoryCard();
+        });
+
+        document.getElementById("challenge-card").addEventListener("click", () => {
+          state.showAnswer = !state.showAnswer;
+          updateTheoryCard();
+        });
+
+        // ============================================================================
+        // POINT D'ENTRÉE AU CHARGEMENT DE L'APPLICATION (INITIALIZATION)
+        // ============================================================================
+        window.onload = function() {
+          // Configuration du modèle par défaut au démarrage
+          selectSystem("transmission", "gears");
+          
+          // Lancement de la boucle de cinématique à 60 FPS
+          lastTime = performance.now();
+          animate(lastTime);
+        };
+    </script>
+
+</body></html>
